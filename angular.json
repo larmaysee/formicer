@@ -6,5 +6,31 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+    "formicer": {
+      "projectType": "library",
+      "root": "projects/formicer",
+      "sourceRoot": "projects/formicer/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/formicer/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/formicer/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/formicer/tsconfig.spec.json"
+          }
+        }
+      }
+    }
   }
 }
